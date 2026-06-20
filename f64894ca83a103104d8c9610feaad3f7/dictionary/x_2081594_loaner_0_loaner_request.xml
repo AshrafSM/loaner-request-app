@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="6a39544e83a103104d8c9610feaad363" label="Loaner Request" max_length="40" name="x_2081594_loaner_0_loaner_request" type="collection">
+        <element choice="1" label="Item Type" max_length="40" name="item_type" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Projector" sequence="2" value="projector"/>
+                <element inactive_on_update="false" label="Mobile Phone" sequence="1" value="mobile_phone"/>
+                <element inactive_on_update="false" label="Laptop" sequence="0" value="laptop"/>
+            </choice>
+        </element>
+        <element label="Configuration Item" max_length="32" name="configuration_item" reference="cmdb_ci" type="reference"/>
+        <element label="Requested for" max_length="32" name="requested_for" reference="sys_user" type="reference"/>
+        <element label="Number" max_length="40" name="number" type="string"/>
+        <element label="Assignment Group" max_length="32" name="assignment_group" reference="sys_user_group" type="reference"/>
+        <element label="Description" max_length="40" name="description" type="string"/>
+        <element label="Start Date" max_length="40" name="start_date" type="glide_date_time"/>
+        <element label="Assigned To" max_length="32" name="assigned_to" reference="sys_user" type="reference"/>
+        <element label="Short Description" max_length="40" name="short_description" type="string"/>
+        <element label="Location To Be Used" max_length="40" name="location_to_be_used" type="string"/>
+        <element choice="1" label="State" max_length="40" name="state" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Overdue" sequence="6" value="overdue"/>
+                <element inactive_on_update="false" label="Post Deployment" sequence="4" value="post_deployment"/>
+                <element inactive_on_update="false" label="Ready" sequence="2" value="ready"/>
+                <element inactive_on_update="false" label="Prep Deployment" sequence="1" value="prep_deployment"/>
+                <element inactive_on_update="false" label="Requested" sequence="0" value="requested"/>
+                <element inactive_on_update="false" label="Returned" sequence="5" value="returned"/>
+                <element inactive_on_update="false" label="In Use" sequence="3" value="in_use"/>
+            </choice>
+        </element>
+        <element label="End Date" max_length="40" name="end_date" type="glide_date_time"/>
+        <element choice="1" label="Depot" max_length="40" name="depot" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Chicago" sequence="1" value="chicago"/>
+                <element inactive_on_update="false" label="Los Angeles" sequence="3" value="los_angeles"/>
+                <element inactive_on_update="false" label="New York" sequence="0" value="new_york"/>
+                <element inactive_on_update="false" label="Dallas" sequence="2" value="dallas"/>
+            </choice>
+        </element>
+        <index name="index">
+            <element name="assigned_to"/>
+        </index>
+        <index name="index2">
+            <element name="assignment_group"/>
+        </index>
+        <index name="index3">
+            <element name="configuration_item"/>
+        </index>
+        <index name="index4">
+            <element name="requested_for"/>
+        </index>
+    </element>
+</database>
